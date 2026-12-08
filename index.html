@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورشة الشروق للألوميتال — ديمو</title>
+<meta name="description" content="ورشة الشروق للألوميتال — ديمو. نسخة تجريبية لموقع ورشة ألوميتال: مطابخ، شبابيك وأبواب، سلك بليسيه وحمايات، صيانة، وحاسبة تقديرية. الأسعار تقديرية وللاسترشاد فقط.">
+<meta property="og:title" content="ورشة الشروق للألوميتال — ديمو">
+<meta property="og:description" content="نسخة تجريبية لموقع ورشة ألوميتال: مطابخ وشبابيك وأبواب وسلك بليسيه، مع حاسبة تقديرية للأسعار. الأسعار توضيحية وللاسترشاد فقط.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14181B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314181B'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23E2A020' stroke-width='2'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%23E2A020' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preload" href="Almarai-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Almarai;src:url(Almarai-400-arabic.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Almarai;src:url(Almarai-700-arabic.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Almarai;src:url(Almarai-800-arabic.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Almarai;src:url(Almarai-400-latin.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:Almarai;src:url(Almarai-700-latin.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:BarlowCond;src:url(BarlowCond-700-latin.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF}
+:root{
+  --ink:#14181B; --steel:#2B343A; --steel2:#3D4A52; --mist:#EDF1F3; --paper:#FFFFFF;
+  --amber:#E2A020; --amber-d:#A8750A; --line:#D6DEE2; --muted:#5C6B73;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px;
+  --num:'BarlowCond',Almarai,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:Almarai,system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:800;letter-spacing:-.2px}
+p{margin:0}
+.num{font-family:var(--num);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--s3)}
+@media(max-width:640px){.wrap{padding:0 18px}}
+.eyebrow{font-family:var(--num);font-size:13px;font-weight:700;letter-spacing:2px;color:var(--amber-d);text-transform:uppercase}
+.sec{padding:var(--s5) 0}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s4);flex-wrap:wrap}
+.sec-hd h2{font-size:clamp(24px,3.4vw,36px)}
+.sec-hd p{color:var(--muted);font-size:16px;max-width:52ch;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:16px;border-radius:2px;cursor:pointer;transition:.15s;line-height:1.2}
+.btn:hover{background:var(--steel);border-color:var(--steel)}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#1A1300}
+.btn.amber:hover{background:#F0AE2A;border-color:#F0AE2A}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* strip */
+.strip{background:var(--ink);color:#E7EDF0;font-size:13.5px}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);height:40px}
+.strip b{color:#fff;font-weight:700}
+.strip .l{display:flex;align-items:center;gap:14px;min-width:0}
+.strip .dot{width:6px;height:6px;background:var(--amber);display:inline-block;flex:none}
+.demo-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--amber);color:var(--amber);padding:2px 9px;font-size:12px;font-weight:700;border-radius:2px;white-space:nowrap}
+@media(max-width:720px){.strip .wrap{height:auto;padding:7px 18px;flex-wrap:wrap;font-size:12.5px}.strip .hide-s{display:none}}
+
+/* header */
+.hd{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.hd .wrap{display:flex;align-items:center;gap:var(--s3);height:74px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand .mk{width:40px;height:40px;background:var(--ink);display:grid;place-items:center;border-radius:2px;flex:none}
+.brand .mk svg{width:22px;height:22px}
+.brand b{display:block;font-size:17px;line-height:1.2}
+.brand span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.5px}
+nav{display:flex;gap:22px;margin-inline-start:auto;font-size:15.5px;font-weight:700}
+nav a{color:#2E3A40;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--amber)}
+.hd .btn{padding:11px 18px;font-size:15px}
+@media(max-width:900px){nav{display:none}.hd .wrap{height:64px;justify-content:space-between}.brand .mk{width:34px;height:34px}.brand b{font-size:15px}.brand span{font-size:10.5px}}
+
+/* hero */
+.hero{background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:var(--s5);align-items:center;padding-top:var(--s5);padding-bottom:var(--s5)}
+.hero h1{font-size:clamp(30px,4.4vw,50px);margin:14px 0 0}
+.hero h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(transparent 64%,rgba(226,160,32,.38) 64%)}
+.hero .lead{color:var(--muted);font-size:17.5px;margin-top:18px;max-width:46ch}
+.hero .ctas{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--mist);border:1px solid var(--line);padding:7px 12px;font-size:13.5px;font-weight:700;color:#2E3A40;border-radius:2px}
+.chip i{width:6px;height:6px;background:var(--amber);display:inline-block}
+.hero-art{position:relative}
+.blueprint{background:#101518;border:1px solid #24313A;border-radius:2px;padding:14px;box-shadow:0 18px 40px -22px rgba(10,20,26,.65)}
+.blueprint svg{width:100%;height:auto}
+.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:2px;padding:12px 14px;box-shadow:0 14px 30px -18px rgba(10,20,26,.5)}
+.float.a{bottom:-18px;inset-inline-start:-10px}
+.float.b{top:-16px;inset-inline-end:-6px;background:var(--ink);color:#fff;border-color:var(--ink)}
+.float .k{font-family:var(--num);font-size:11.5px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}
+.float.b .k{color:#A9BAC3}
+.float .v{font-weight:800;font-size:18px;margin-top:2px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:var(--s4);padding-top:var(--s4);padding-bottom:var(--s4)}.hero-art{order:-1}.float.a{inset-inline-start:auto;inset-inline-end:6px;bottom:-14px;padding:9px 11px}.float.b{top:-12px;padding:9px 11px}.float .v{font-size:15px}}
+
+/* trust */
+.trust{background:var(--ink);color:#E7EDF0}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#2A353C;padding:0}
+.trust div{background:var(--ink);padding:22px 20px;display:flex;gap:12px;align-items:flex-start}
+.trust b{display:block;font-size:15.5px;color:#fff}
+.trust small{color:#9FB0B9;font-size:13px;line-height:1.5;display:block}
+.trust .ic{width:26px;height:26px;flex:none;margin-top:2px}
+.trust .ic svg{width:26px;height:26px;stroke:var(--amber);fill:none;stroke-width:1.6}
+@media(max-width:860px){.trust .wrap{grid-template-columns:repeat(2,1fr)}.trust div{padding:16px 14px}.trust b{font-size:14px}.trust small{font-size:12px}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:var(--s3);position:relative;transition:.18s}
+.card:hover{border-color:#B9C6CC;transform:translateY(-2px);box-shadow:0 18px 36px -26px rgba(10,20,26,.55)}
+.card .n{font-family:var(--num);font-size:15px;font-weight:700;color:var(--amber-d);letter-spacing:1px}
+.card h3{font-size:21px;margin:6px 0 0}
+.card .desc{color:var(--muted);font-size:15px;margin-top:8px}
+.card ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.card li{font-size:14.5px;color:#2E3A40;padding-inline-start:18px;position:relative}
+.card li:before{content:"";position:absolute;inset-inline-start:0;top:11px;width:7px;height:1.5px;background:var(--amber)}
+.card .art{position:absolute;top:20px;inset-inline-end:22px;width:52px;height:52px;opacity:.9}
+@media(max-width:760px){.svc{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+figure .frame{background:#0F1417;padding:10px}
+figure svg{width:100%;height:auto}
+figcaption{padding:12px 14px;font-size:14px;color:#2E3A40;display:flex;justify-content:space-between;gap:8px;align-items:center}
+figcaption b{font-weight:700}
+figcaption span{font-family:var(--num);font-size:12px;color:var(--muted);letter-spacing:.6px;white-space:nowrap}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gal{grid-template-columns:1fr}}
+
+/* calculator */
+.calc-sec{background:var(--steel);color:#EAF0F3}
+.calc-sec .sec-hd h2{color:#fff}
+.calc-sec .sec-hd p{color:#A9BAC3}
+.calc-sec .eyebrow{color:var(--amber)}
+.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s3);background:#20282D;border:1px solid #35434B;border-radius:2px;padding:var(--s3)}
+.calc .lbl{font-size:13px;font-weight:700;color:#A9BAC3;letter-spacing:.4px;margin-bottom:8px;display:block}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{background:#28323A;border:1px solid #3B4952;color:#DDE6EA;padding:11px 8px;font-family:inherit;font-size:14px;font-weight:700;border-radius:2px;cursor:pointer;transition:.15s}
+.seg button:hover{border-color:#5A6E79}
+.seg button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1A1300}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s2)}
+.field{display:flex;align-items:stretch;border:1px solid #3B4952;background:#141A1E;border-radius:2px}
+.field input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-family:var(--num);font-size:22px;font-weight:700;padding:10px 14px;outline:none}
+.field .u{display:grid;place-items:center;padding:0 12px;background:#1B2227;color:#A9BAC3;font-size:13px;border-inline-start:1px solid #3B4952;white-space:nowrap}
+.field input:focus{background:#0E1316}
+select{width:100%;background:#141A1E;border:1px solid #3B4952;color:#fff;font-family:inherit;font-size:15px;padding:12px 14px;border-radius:2px;outline:none}
+.out{background:var(--ink);border:1px solid #35434B;border-radius:2px;padding:var(--s3);display:flex;flex-direction:column;justify-content:center}
+.out .k{font-family:var(--num);font-size:12px;letter-spacing:1.6px;color:var(--amber);text-transform:uppercase}
+.out .price{font-family:var(--num);font-size:clamp(30px,4vw,42px);font-weight:700;color:#fff;margin-top:8px;line-height:1.15}
+.out .price small{font-size:15px;color:#A9BAC3;font-weight:400;display:block;margin-top:2px;font-family:Almarai,sans-serif}
+.out .note{color:#8FA1AA;font-size:12.5px;margin-top:12px;border-top:1px dashed #3B4952;padding-top:10px}
+.out .btn{width:100%;justify-content:center;margin-top:16px}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.seg{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);counter-reset:s}
+.step{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--amber);border-radius:2px;padding:var(--s3) var(--s2);position:relative}
+.step .n{font-family:var(--num);font-size:38px;font-weight:700;color:#E6EBEE;line-height:1;position:absolute;top:14px;inset-inline-end:16px}
+.step h3{font-size:17px;position:relative}
+.step p{color:var(--muted);font-size:14px;margin-top:6px;position:relative}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:900px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:0}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:12px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:var(--num);font-size:22px;color:var(--amber-d);line-height:1}
+details[open] summary:after{content:"−"}
+details p{padding:0 18px 16px;color:var(--muted);font-size:15px}
+
+/* cta band */
+.band{background:var(--ink);color:#fff}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-top:var(--s4);padding-bottom:var(--s4);flex-wrap:wrap}
+.band h2{font-size:clamp(22px,3vw,32px)}
+.band p{color:#A9BAC3;font-size:15.5px;margin-top:6px}
+.band .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.band .btn.ghost{color:#fff;border-color:#4A5A64}
+.band .btn.ghost:hover{background:#222B31}
+
+/* footer */
+.foot{background:#0F1417;color:#9FB0B9;font-size:14px}
+.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--s4);padding-top:var(--s4);padding-bottom:var(--s3)}
+.foot b{color:#fff;display:block;margin-bottom:8px;font-size:15px}
+.foot a:hover{color:#fff}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot .brand b{color:#fff}
+.foot .brand span{color:#8FA1AA}
+.foot .brand .mk{background:#222B31}
+.demo-line{border-top:1px solid #222B31;margin-top:var(--s3);padding:14px 0 18px;font-size:12.5px;color:#8FA1AA}
+.demo-line .wrap{display:block;padding-top:0;padding-bottom:0}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr 1fr;gap:var(--s3)}.foot .brand{grid-column:1/-1}}
+
+/* mobile bar */
+.mbar{display:none}
+@media(max-width:760px){
+  .mbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:8px 12px;gap:8px;box-shadow:0 -8px 24px -18px rgba(10,20,26,.6)}
+  .mbar a{flex:1;justify-content:center;padding:12px 10px;font-size:15px}
+  body{padding-bottom:70px}
+}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <div class="l"><span class="demo-badge">نسخة تجريبية</span><span class="hide-s">معاينة مجانية وقياس على المكان</span></div>
+  <div class="l"><b class="num" dir="ltr">+20 115 972 2749</b><span class="dot hide-s"></span><span class="hide-s">السبت إلى الخميس، 9 ص إلى 6 م</span></div>
+</div></div>
+
+<header class="hd"><div class="wrap">
+  <a class="brand" href="#top">
+    <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#E2A020" stroke-width="1.8"><rect x="3" y="3" width="18" height="18"/><path d="M12 3v18M3 12h18"/></svg></span>
+    <span><b>ورشة الشروق</b><span>ألوميتال ومطابخ</span></span>
+  </a>
+  <nav>
+    <a href="#services">الخدمات</a>
+    <a href="#gallery">المعرض</a>
+    <a href="#calc">حاسبة التقدير</a>
+    <a href="#steps">طريقة الشغل</a>
+    <a href="#faq">أسئلة</a>
+  </nav>
+  <a class="btn amber" href="https://wa.me/201159722749?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-1.6-.1a11 11 0 0 1-5.6-4.9c-.4-.7-.8-1.6-.8-2.3 0-.7.4-1.3.8-1.6.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c0 .2 0 .3-.1.5l-.4.5c-.1.2-.2.3-.1.5.4.7 1.5 2 2.6 2.5.2.1.3.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .1 0 .8-.2 1.2z"/></svg>
+    واتساب
+  </a>
+</div></header>
+
+<main id="top">
+
+<section class="hero"><div class="wrap">
+  <div class="hero-txt">
+    <div class="eyebrow">ألوميتال يتفصّل على المقاس</div>
+    <h1>شغل يقفل على المكان، <em>ويعيش سنين</em>.</h1>
+    <p class="lead">مطابخ ألوميتال، شبابيك وأبواب، سلك بليسيه وحمايات. بنقيس على المكان، ننفّذ في الورشة، ونركّب ونظبّط التشطيب.</p>
+    <div class="ctas">
+      <a class="btn amber" href="#calc">احسب التقدير</a>
+      <a class="btn ghost" href="https://wa.me/201159722749?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9" target="_blank" rel="noopener">اطلب معاينة</a>
+    </div>
+    <div class="chips">
+      <span class="chip"><i></i> قياس على المكان</span>
+      <span class="chip"><i></i> قطاعات ألومنيوم</span>
+      <span class="chip"><i></i> تركيب وتشطيب</span>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="blueprint">
+      <svg viewBox="0 0 520 400" role="img" aria-label="رسم مطبخ ألوميتال بواجهة وشباك">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#1C262C" stroke-width="1"/></pattern>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37454E"/><stop offset="1" stop-color="#232D34"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E4C58"/><stop offset=".5" stop-color="#3C6572"/><stop offset="1" stop-color="#26414C"/></linearGradient>
+        </defs>
+        <rect width="520" height="400" fill="#101518"/><rect width="520" height="400" fill="url(#grid)"/>
+        <rect x="40" y="40" width="440" height="320" fill="none" stroke="#2B3941" stroke-width="2"/>
+        <!-- window -->
+        <rect x="70" y="70" width="180" height="150" fill="url(#glass)" stroke="#4C616C" stroke-width="3"/>
+        <path d="M160 70v150M70 145h180" stroke="#4C616C" stroke-width="3"/>
+        <path d="M84 84l56 0" stroke="#7FA2B0" stroke-width="2" opacity=".55"/>
+        <path d="M84 96l28 0" stroke="#7FA2B0" stroke-width="2" opacity=".35"/>
+        <!-- upper cabinets -->
+        <rect x="270" y="70" width="180" height="70" fill="url(#steel)" stroke="#516873" stroke-width="2"/>
+        <path d="M360 70v70" stroke="#516873" stroke-width="2"/>
+        <rect x="350" y="100" width="4" height="16" fill="#E2A020"/><rect x="366" y="100" width="4" height="16" fill="#E2A020"/>
+        <!-- counter -->
+        <rect x="60" y="230" width="400" height="14" fill="#C9D3D8" opacity=".92"/>
+        <rect x="60" y="244" width="400" height="96" fill="url(#steel)" stroke="#516873" stroke-width="2"/>
+        <path d="M150 244v96M240 244v96M330 244v96M420 244v96" stroke="#516873" stroke-width="2"/>
+        <rect x="126" y="276" width="4" height="26" fill="#E2A020"/><rect x="160" y="276" width="4" height="26" fill="#E2A020"/>
+        <rect x="216" y="276" width="4" height="26" fill="#E2A020"/><rect x="250" y="276" width="4" height="26" fill="#E2A020"/>
+        <!-- sink + tap -->
+        <rect x="352" y="236" width="66" height="8" fill="#1A2227" stroke="#7E939D" stroke-width="1.5"/>
+        <path d="M385 236v-18h14" stroke="#7E939D" stroke-width="2.5" fill="none"/>
+        <!-- dimension lines -->
+        <path d="M60 372h400" stroke="#E2A020" stroke-width="1" stroke-dasharray="5 4"/>
+        <path d="M60 366v12M460 366v12" stroke="#E2A020" stroke-width="1"/>
+        <text x="260" y="392" text-anchor="middle" fill="#E2A020" font-family="BarlowCond,sans-serif" font-size="14" font-weight="700">3.40 M</text>
+        <path d="M488 40v320" stroke="#E2A020" stroke-width="1" stroke-dasharray="5 4"/>
+        <text x="502" y="205" fill="#E2A020" font-family="BarlowCond,sans-serif" font-size="14" font-weight="700" transform="rotate(90 502 205)" text-anchor="middle">2.70 M</text>
+      </svg>
+    </div>
+    <div class="float a"><div class="k">مدة التنفيذ</div><div class="v">10 إلى 14 يوم</div></div>
+    <div class="float b"><div class="k">المعاينة</div><div class="v">مجانية على المكان</div></div>
+  </div>
+</div></section>
+
+<section class="trust"><div class="wrap">
+  <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V9l6-4 6 4v11M10 20v-6h4v6"/></svg></span><span><b>قياس على المكان</b><small>مش مقاسات تقديرية</small></span></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M12 4v16M3 12h18"/></svg></span><span><b>قطاعات ألومنيوم</b><small>بسماكات مختلفة</small></span></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M4 21h16"/></svg></span><span><b>تنفيذ في الورشة</b><small>قص وتجميع قبل التركيب</small></span></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>تركيب وتشطيب</b><small>وتسليم المكان نضيف</small></span></div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+  <div class="sec-hd">
+    <div>
+      <div class="eyebrow">الخدمات</div>
+      <h2>أربع شغلات، وكل واحدة ليها تفاصيلها</h2>
+    </div>
+    <p>من المطبخ للشباك للحماية. اختار القسم وهتلاقي تحت حاسبة تقدير تقريبية للأسعار.</p>
+  </div>
+  <div class="svc">
+    <div class="card">
+      <span class="art"><svg viewBox="0 0 48 48" fill="none" stroke="#A8750A" stroke-width="1.8"><rect x="6" y="8" width="36" height="12"/><rect x="6" y="24" width="36" height="16"/><path d="M24 8v12M24 24v16"/><path d="M18 14h2M28 14h2"/></svg></span>
+      <div class="n">01</div>
+      <h3>مطابخ ألوميتال</h3>
+      <p class="desc">مطابخ بالوحدة، ضلفة وشيش، وأدراج، بمقاس المكان بالظبط.</p>
+      <ul><li>ألوان وخشومات متعددة</li><li>أدراج ومفصلات بحمل مناسب</li><li>تقسيم داخلي حسب الاستخدام</li></ul>
+    </div>
+    <div class="card">
+      <span class="art"><svg viewBox="0 0 48 48" fill="none" stroke="#A8750A" stroke-width="1.8"><rect x="7" y="6" width="34" height="36"/><path d="M24 6v36M7 24h34"/><path d="M30 18v4"/></svg></span>
+      <div class="n">02</div>
+      <h3>شبابيك وأبواب</h3>
+      <p class="desc">سحاب، مفصلي، وأبواب شيش أو زجاج، بقطاعات مناسبة للفتحة.</p>
+      <ul><li>سلك ضد الحشرات اختياري</li><li>زجاج سنجل أو دوبل</li><li>قفل ومقبض بمستويات مختلفة</li></ul>
+    </div>
+    <div class="card">
+      <span class="art"><svg viewBox="0 0 48 48" fill="none" stroke="#A8750A" stroke-width="1.8"><rect x="6" y="8" width="36" height="32"/><path d="M6 16h36M6 24h36M6 32h36M15 8v32M24 8v32M33 8v32"/></svg></span>
+      <div class="n">03</div>
+      <h3>سلك بليسيه وحمايات</h3>
+      <p class="desc">حمايات البلكونة والشبابيك، وسلك بليسيه للتهوية والأمان.</p>
+      <ul><li>سلك مجلفن أو ستانلس</li><li>شبك بفتحات مختلفة</li><li>دهان حسب الطلب</li></ul>
+    </div>
+    <div class="card">
+      <span class="art"><svg viewBox="0 0 48 48" fill="none" stroke="#A8750A" stroke-width="1.8"><path d="M20 10l-4 8h6l-2 8 10-10h-6l4-6z"/><circle cx="24" cy="24" r="17" opacity=".45"/></svg></span>
+      <div class="n">04</div>
+      <h3>صيانة وتغيير</h3>
+      <p class="desc">تصليح عجل وضلف، تغيير سلك، وتعديل قطاعات قديمة.</p>
+      <ul><li>تغيير عجل ومفصلات</li><li>ضبط الضلف والمسامير</li><li>تغيير سلك أو زجاج</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="gallery" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="sec-hd">
+    <div><div class="eyebrow">المعرض</div><h2>شغل منفّذ</h2></div>
+    <p>رسومات توضيحية لأنواع الشغل اللي بننفّذها. الصور الحقيقية بتتضاف من شغل الورشة.</p>
+  </div>
+  <div class="gal">
+    <figure><div class="frame">
+      <svg viewBox="0 0 400 300" role="img" aria-label="مطبخ ألوميتال بوحدات علوية وسفلية">
+        <rect width="400" height="300" fill="#0F1417"/>
+        <rect x="24" y="24" width="352" height="252" fill="none" stroke="#2B3941"/>
+        <rect x="48" y="52" width="128" height="88" fill="#2B3A42" stroke="#516873" stroke-width="2"/>
+        <path d="M112 52v88M48 96h128" stroke="#516873" stroke-width="2"/>
+        <rect x="196" y="52" width="156" height="60" fill="#37454E" stroke="#516873" stroke-width="2"/>
+        <path d="M274 52v60" stroke="#516873" stroke-width="2"/>
+        <rect x="266" y="74" width="4" height="14" fill="#E2A020"/><rect x="280" y="74" width="4" height="14" fill="#E2A020"/>
+        <rect x="40" y="140" width="320" height="12" fill="#C9D3D8"/>
+        <rect x="40" y="152" width="320" height="76" fill="#37454E" stroke="#516873" stroke-width="2"/>
+        <path d="M120 152v76M200 152v76M280 152v76" stroke="#516873" stroke-width="2"/>
+        <rect x="96" y="180" width="4" height="22" fill="#E2A020"/><rect x="130" y="180" width="4" height="22" fill="#E2A020"/>
+        <rect x="176" y="180" width="4" height="22" fill="#E2A020"/><rect x="210" y="180" width="4" height="22" fill="#E2A020"/>
+        <rect x="256" y="180" width="4" height="22" fill="#E2A020"/><rect x="290" y="180" width="4" height="22" fill="#E2A020"/>
+        <path d="M40 250h320" stroke="#E2A020" stroke-width="1" stroke-dasharray="5 4"/>
+      </svg>
+    </div><figcaption><b>مطبخ على شكل U</b><span>قطاع عريض</span></figcaption></figure>
+
+    <figure><div class="frame">
+      <svg viewBox="0 0 400 300" role="img" aria-label="شباك سحاب ألوميتال">
+        <rect width="400" height="300" fill="#0F1417"/>
+        <rect x="40" y="40" width="320" height="220" fill="#2C4A56" stroke="#5B7480" stroke-width="4"/>
+        <path d="M120 40v220M280 40v220" stroke="#5B7480" stroke-width="3"/>
+        <path d="M136 56v188" stroke="#7FA2B0" stroke-width="2" opacity=".5"/>
+        <path d="M296 56v188" stroke="#7FA2B0" stroke-width="2" opacity=".35"/>
+        <rect x="150" y="140" width="6" height="26" fill="#E2A020"/><rect x="244" y="140" width="6" height="26" fill="#E2A020"/>
+        <path d="M40 274h320" stroke="#E2A020" stroke-width="1" stroke-dasharray="5 4"/>
+        <text x="200" y="292" text-anchor="middle" fill="#E2A020" font-family="BarlowCond,sans-serif" font-size="13" font-weight="700">SLIDING 3 PANELS</text>
+      </svg>
+    </div><figcaption><b>شباك سحاب 3 ضلف</b><span>سلك ضد الحشرات</span></figcaption></figure>
+
+    <figure><div class="frame">
+      <svg viewBox="0 0 400 300" role="img" aria-label="باب ألوميتال بزجاج">
+        <rect width="400" height="300" fill="#0F1417"/>
+        <rect x="120" y="30" width="160" height="240" fill="#2C4A56" stroke="#5B7480" stroke-width="4"/>
+        <rect x="136" y="46" width="128" height="120" fill="#3C6572" stroke="#7FA2B0" stroke-width="2" opacity=".85"/>
+        <rect x="136" y="182" width="128" height="72" fill="#37454E" stroke="#7FA2B0" stroke-width="2"/>
+        <rect x="262" y="140" width="7" height="30" fill="#E2A020"/>
+        <rect x="60" y="270" width="280" height="6" fill="#2B3941"/>
+        <path d="M120 274v-244" stroke="#E2A020" stroke-width="1" stroke-dasharray="5 4"/>
+        <text x="200" y="292" text-anchor="middle" fill="#E2A020" font-family="BarlowCond,sans-serif" font-size="13" font-weight="700">DOOR 90 x 220</text>
+      </svg>
+    </div><figcaption><b>باب ألوميتال بزجاج</b><span>مفصلي</span></figcaption></figure>
+
+    <figure><div class="frame">
+      <svg viewBox="0 0 400 300" role="img" aria-label="سلك بليسيه على بلكونة">
+        <rect width="400" height="300" fill="#0F1417"/>
+        <rect x="30" y="40" width="340" height="200" fill="none" stroke="#5B7480" stroke-width="4"/>
+        <g stroke="#8FA9B4" stroke-width="1.4" opacity=".9">
+          <path d="M50 40v200M70 40v200M90 40v200M110 40v200M130 40v200M150 40v200M170 40v200M190 40v200M210 40v200M230 40v200M250 40v200M270 40v200M290 40v200M310 40v200M330 40v200M350 40v200"/>
+          <path d="M30 60h340M30 80h340M30 100h340M30 120h340M30 140h340M30 160h340M30 180h340M30 200h340M30 220h340"/>
+        </g>
+        <rect x="30" y="40" width="340" height="200" fill="none" stroke="#5B7480" stroke-width="4"/>
+        <rect x="30" y="230" width="340" height="10" fill="#E2A020" opacity=".85"/>
+      </svg>
+    </div><figcaption><b>سلك بليسيه</b><span>بلكونة</span></figcaption></figure>
+
+    <figure><div class="frame">
+      <svg viewBox="0 0 400 300" role="img" aria-label="حماية شباك بقضبان ألوميتال">
+        <rect width="400" height="300" fill="#0F1417"/>
+        <rect x="70" y="40" width="260" height="190" fill="#2C4A56" stroke="#5B7480" stroke-width="4"/>
+        <path d="M200 40v190" stroke="#5B7480" stroke-width="3"/>
+        <g stroke="#C9D3D8" stroke-width="5">
+          <path d="M96 40v190M124 40v190M152 40v190M180 40v190M208 40v190M236 40v190M264 40v190M292 40v190"/>
+        </g>
+        <path d="M70 96h260M70 176h260" stroke="#C9D3D8" stroke-width="4"/>
+        <path d="M70 246h260" stroke="#E2A020" stroke-width="1" stroke-dasharray="5 4"/>
+      </svg>
+    </div><figcaption><b>حماية شباك</b><span>قضبان ألومنيوم</span></figcaption></figure>
+
+    <figure><div class="frame">
+      <svg viewBox="0 0 400 300" role="img" aria-label="مطبخ بضلفة شيش وأدراج">
+        <rect width="400" height="300" fill="#0F1417"/>
+        <rect x="20" y="26" width="360" height="248" fill="none" stroke="#2B3941"/>
+        <rect x="44" y="48" width="150" height="92" fill="#37454E" stroke="#516873" stroke-width="2"/>
+        <g stroke="#516873" stroke-width="1.6" opacity=".9"><path d="M64 48v92M84 48v92M104 48v92M124 48v92M144 48v92M164 48v92M184 48v92"/></g>
+        <rect x="212" y="48" width="140" height="92" fill="#2C4A56" stroke="#516873" stroke-width="2"/>
+        <path d="M282 48v92" stroke="#516873" stroke-width="2"/>
+        <rect x="44" y="150" width="308" height="12" fill="#C9D3D8"/>
+        <rect x="44" y="162" width="308" height="86" fill="#37454E" stroke="#516873" stroke-width="2"/>
+        <rect x="60" y="176" width="130" height="26" fill="#2B343A" stroke="#7E939D" stroke-width="1.6"/>
+        <rect x="60" y="210" width="130" height="26" fill="#2B343A" stroke="#7E939D" stroke-width="1.6"/>
+        <rect x="208" y="176" width="130" height="60" fill="#2B343A" stroke="#7E939D" stroke-width="1.6"/>
+        <rect x="120" y="186" width="30" height="4" fill="#E2A020"/><rect x="120" y="220" width="30" height="4" fill="#E2A020"/>
+      </svg>
+    </div><figcaption><b>مطبخ بضلفة شيش</b><span>أدراج</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec calc-sec" id="calc"><div class="wrap">
+  <div class="sec-hd">
+    <div><div class="eyebrow">حاسبة تقديرية</div><h2>اعرف نطاق السعر قبل ما تكلم</h2></div>
+    <p>اختار نوع الشغل واكتب الكمية، والحاسبة تطلعلك نطاق سعر تقريبي. النتيجة للاسترشاد فقط، والسعر النهائي بعد المعاينة والقياس.</p>
+  </div>
+
+  <div class="calc">
+    <div>
+      <label class="lbl" id="typeLbl">نوع الشغل</label>
+      <div class="seg" id="seg" role="group" aria-labelledby="typeLbl">
+        <button type="button" data-t="kitchen" aria-pressed="true">مطبخ</button>
+        <button type="button" data-t="window" aria-pressed="false">شبابيك</button>
+        <button type="button" data-t="door" aria-pressed="false">أبواب</button>
+        <button type="button" data-t="mesh" aria-pressed="false">سلك بليسيه</button>
+        <button type="button" data-t="guard" aria-pressed="false">حمايات</button>
+        <button type="button" data-t="maint" aria-pressed="false">صيانة</button>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="lbl" for="qty">الكمية</label>
+          <div class="field">
+            <input id="qty" type="number" inputmode="decimal" min="1" step="1" value="6" aria-describedby="unitTxt">
+            <span class="u" id="unitTxt">متر طول</span>
+          </div>
+        </div>
+        <div>
+          <label class="lbl" for="tier">المواصفات</label>
+          <select id="tier">
+            <option value="eco">اقتصادي</option>
+            <option value="std" selected>متوسط</option>
+            <option value="prem">فاخر</option>
+          </select>
+        </div>
+      </div>
+      <p style="color:#8FA1AA;font-size:12.5px;margin-top:12px">الحساب تقريبي ومبني على متوسط أسعار السوق، ومش بديل عن معاينة.</p>
+    </div>
+
+    <div class="out">
+      <div class="k">النطاق التقديري</div>
+      <div class="price"><span dir="ltr"><span id="pmin">18,400</span> - <span id="pmax">25,700</span></span> <small>جنيه مصري، تقديري للاسترشاد فقط</small></div>
+      <div class="note">السعر النهائي بيتحدد بعد المعاينة والقياس واختيار القطاع والزجاج.</div>
+      <a class="btn amber" id="waBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-1.6-.1a11 11 0 0 1-5.6-4.9c-.4-.7-.8-1.6-.8-2.3 0-.7.4-1.3.8-1.6.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c0 .2 0 .3-.1.5l-.4.5c-.1.2-.2.3-.1.5.4.7 1.5 2 2.6 2.5.2.1.3.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .1 0 .8-.2 1.2z"/></svg>
+        اطلب معاينة
+      </a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="steps"><div class="wrap">
+  <div class="sec-hd">
+    <div><div class="eyebrow">طريقة الشغل</div><h2>أربع خطوات من أول مكالمة للتركيب</h2></div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>معاينة</h3><p>نجي المكان، نشوف الفتحة والاتجاه والاستخدام، ونقول رأينا.</p></div>
+    <div class="step"><div class="n">02</div><h3>مقاس</h3><p>قياس دقيق وتحديد القطاع والزجاج، وسعر واضح قبل التنفيذ.</p></div>
+    <div class="step"><div class="n">03</div><h3>تنفيذ</h3><p>قص وتجميع في الورشة، ومتابعة معاك لحد ما يخلص.</p></div>
+    <div class="step"><div class="n">04</div><h3>تركيب</h3><p>تركيب وتظبيط الضلف، وتسليم المكان نضيف.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
+  <div class="sec-hd"><div><div class="eyebrow">أسئلة شائعة</div><h2>اللي بيتسأل أكتر</h2></div></div>
+  <div class="faq">
+    <details open><summary>المعاينة والقياس بفلوس؟</summary><p>المعاينة مجانية. لو الشغل اتوافق عليه، القياس والتنفيذ بيمشوا مع بعض.</p></details>
+    <details><summary>الشغل بياخد قد إيه؟</summary><p>حسب النوع والكمية. الشبابيك والأبواب بتاخد أيام أقل من المطبخ، ومدة كل شغل بتتحدد قبل ما نبدأ.</p></details>
+    <details><summary>بتشتغلوا فين؟</summary><p>بنستقبل شغل من القاهرة الكبرى. لو المكان بعيد، التفاصيل بتتظبط على واتساب.</p></details>
+    <details><summary>الأسعار اللي في الحاسبة نهائية؟</summary><p>لأ، تقديرية للاسترشاد فقط. السعر النهائي بيتحدد بعد المعاينة والقياس واختيار القطاع والزجاج.</p></details>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div>
+    <h2>عايز تقدير أسرع على واتساب؟</h2>
+    <p>ابعتلنا مقاس الفتحة أو صورة المكان، ونرد عليك بنطاق سعر وميعاد معاينة.</p>
+  </div>
+  <div class="ctas">
+    <a class="btn amber" href="https://wa.me/201159722749?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%84%D8%B4%D8%BA%D9%84%20%D8%A3%D9%84%D9%88%D9%85%D9%8A%D8%AA%D8%A7%D9%84" target="_blank" rel="noopener">اطلب معاينة</a>
+    <a class="btn ghost" href="tel:+201159722749">اتصل بنا</a>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="brand">
+      <b>ورشة الشروق للألوميتال</b>
+      <ul>
+        <li>مطابخ، شبابيك وأبواب، سلك بليسيه وحمايات، وصيانة.</li>
+        <li style="margin-top:8px"><a class="num" dir="ltr" href="tel:+201159722749">+20 115 972 2749</a></li>
+      </ul>
+    </div>
+    <div>
+      <b>الأقسام</b>
+      <ul>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#gallery">المعرض</a></li>
+        <li><a href="#calc">حاسبة التقدير</a></li>
+      </ul>
+    </div>
+    <div>
+      <b>الورشة</b>
+      <ul>
+        <li>السبت إلى الخميس</li>
+        <li class="num">9:00 ص - 6:00 م</li>
+        <li><a href="https://wa.me/201159722749" target="_blank" rel="noopener">واتساب</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="demo-line"><div class="wrap">دي نسخة تجريبية بتعرض فكرة الموقع. الأسعار تقديرية وللاسترشاد فقط، والصور رسومات توضيحية.</div></div>
+</footer>
+
+<div class="mbar">
+  <a class="btn amber" href="https://wa.me/201159722749?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9" target="_blank" rel="noopener">اطلب معاينة</a>
+  <a class="btn ghost" href="tel:+201159722749">اتصال</a>
+</div>
+
+<script>
+(function(){
+  var PHONE="201159722749";
+  var TYPES={
+    kitchen:{ar:"مطبخ ألوميتال",unit:"متر طول",min:3200,max:4600},
+    window:{ar:"شبابيك ألوميتال",unit:"متر مربع",min:1100,max:1700},
+    door:{ar:"أبواب ألوميتال",unit:"متر مربع",min:1500,max:2300},
+    mesh:{ar:"سلك بليسيه",unit:"متر مربع",min:450,max:700},
+    guard:{ar:"حمايات",unit:"متر طول",min:380,max:560},
+    maint:{ar:"صيانة وتغيير",unit:"عدد القطع",min:350,max:650}
+  };
+  var TIER={eco:{ar:"اقتصادي",k:0.9},std:{ar:"متوسط",k:1},prem:{ar:"فاخر",k:1.25}};
+  var cur="kitchen", tier="std";
+  var $=function(s){return document.querySelector(s)};
+  function fmt(n){n=Math.round(n/50)*50;return n.toLocaleString("en-US")}
+  function calc(){
+    var t=TYPES[cur],k=TIER[tier].k;
+    var q=parseFloat(($("#qty").value||"0").replace(/[^0-9.]/g,""))||0;
+    var lo=q*t.min*k, hi=q*t.max*k;
+    $("#pmin").textContent=fmt(lo); $("#pmax").textContent=fmt(hi);
+    $("#unitTxt").textContent=t.unit;
+    var msg="مرحبا، عايز معاينة: "+t.ar+" - "+q+" "+t.unit+" (مواصفات "+TIER[tier].ar+"). التقدير من "+fmt(lo)+" ل "+fmt(hi)+" جنيه تقريبا.";
+    $("#waBtn").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+  }
+  document.querySelectorAll("#seg button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#seg button").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true"); cur=b.dataset.t; calc();
+    });
+  });
+  $("#qty").addEventListener("input",calc);
+  $("#tier").addEventListener("change",function(){tier=this.value;calc()});
+  calc();
+})();
+</script>
+</body>
+      </html>
